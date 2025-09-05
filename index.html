@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دارک بات | فروشگاه ربات</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary-bg: #0d0d0d;
+  --card-bg: #1a1a1a;
+  --accent: #ff5722;
+  --accent-blue: #2196f3;
+  --accent-green: #4CAF50;
+  --accent-purple: #9C27B0;
+  --accent-gold: #FFD700;
+  --text: #fff;
+  --text-secondary: #ccc;
+  --success: #4CAF50;
+  --error: #f44336;
+  --warning: #ff9800;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Tahoma,sans-serif;background:var(--primary-bg);color:var(--text);text-align:center;line-height:1.6;padding:0;}
+header{background:linear-gradient(to right,#ff5722,#ff8a65);padding:20px;font-size:24px;font-weight:bold;box-shadow:0 4px 12px rgba(255,87,34,0.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+button{padding:10px 15px;border:none;border-radius:8px;cursor:pointer;margin:5px;transition:all 0.3s ease;}
+button:hover{opacity:0.9;transform:translateY(-2px);}
+.container{max-width:500px;margin:20px auto;padding:0 15px;}
+.card{background:var(--card-bg);padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+input, select, textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #444;background:#222;color:var(--text);}
+input:focus, select:focus, textarea:focus{outline:none;border-color:var(--accent);}
+.card-info{background:#2a2a2a;padding:15px;border-radius:8px;margin:15px 0;font-family:monospace;font-size:14px;text-align:left;direction:ltr;overflow-x:auto;}
+.hidden{display:none;}
+.status-badge{display:inline-block;padding:3px 8px;border-radius:15px;font-size:12px;margin:5px 0;}
+.status-pending{background:var(--warning);color:#333;}
+.status-approved{background:var(--success);color:#fff;}
+.status-rejected{background:var(--error);color:#fff;}
+.status-waiting{background:#607d8b;color:#fff;}
+.robika-btn{background:var(--accent);color:#fff;}
+.telegram-btn{background:var(--accent-blue);color:#fff;}
+.war-btn{background:var(--accent-purple);color:#fff;}
+.ai-btn{background:var(--accent-gold);color:#333;}
+.plan-btn{background:#333;color:#fff;}
+.admin-btn{background:var(--accent-green);color:#fff;}
+.status-btn{background:var(--accent-blue);color:#fff;}
+.back-btn{background:transparent;color:var(--text-secondary);border:1px solid var(--text-secondary);}
+.activation-btn{background:#8a2be2;color:#fff;}
+.payment-info{background:#2a2a2a;padding:15px;border-radius:8px;margin:15px 0;text-align:center;}
+.payment-info h3{color:var(--accent);margin-bottom:10px;}
+.bank-card{background:linear-gradient(45deg, #3a7bd5, #00d2ff);color:white;padding:15px;border-radius:8px;margin:10px 0;font-family:monospace;text-align:center;}
+.upload-area{border:2px dashed #666;padding:20px;border-radius:8px;margin:15px 0;cursor:pointer;transition:all 0.3s ease;}
+.upload-area:hover{border-color:var(--accent);}
+.upload-area i{font-size:40px;color:#666;margin-bottom:10px;}
+.upload-area p{margin:5px 0;}
+#uploaded-file{display:none;}
+.file-preview{margin-top:10px;max-width:100%;max-height:200px;border-radius:8px;}
+.loading{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:#fff;animation:spin 1s ease-in-out infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.notification{position:fixed;top:20px;right:20px;padding:15px;border-radius:8px;color:white;z-index:1000;display:none;animation:fadeIn 0.5s;}
+.notification.success{background:var(--success);}
+.notification.error{background:var(--error);}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+.support-section{background:#2a2a2a;padding:15px;border-radius:8px;margin:15px 0;display:none;}
+.support-section a{color:var(--accent);text-decoration:none;font-weight:bold;}
+.support-contact{display:flex;align-items:center;justify-content:center;margin:10px 0;}
+.support-contact i{font-size:24px;margin-left:10px;color:var(--accent);}
+.license-input{margin:15px 0;}
+.license-message{background:var(--accent-green);padding:10px;border-radius:8px;margin:15px 0;display:none;}
+.rubika-label{font-size:12px;color:var(--text-secondary);margin-top:5px;}
+.receipt-preview{max-width:100%;max-height:200px;border-radius:8px;margin:10px 0;}
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.8);}
+.modal-content{background-color:var(--card-bg);margin:5% auto;padding:20px;border-radius:10px;max-width:90%;max-height:80%;overflow:auto;}
+.close-modal{color:#aaa;float:left;font-size:28px;font-weight:bold;cursor:pointer;}
+.close-modal:hover{color:var(--text);}
+@media (max-width: 600px) {
+  header{flex-direction:column;padding:15px;}
+  header div{margin-top:10px;}
+  .container{padding:0 10px;}
+  .card{padding:15px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <span>🔥 دارک بات 🔥</span>
+  <div>
+    <button class="activation-btn" onclick="showBotActivationSection()"><i class="fas fa-robot"></i> فعال‌سازی ربات</button>
+    <button class="status-btn" onclick="showStatusCheck()"><i class="fas fa-search"></i> پیگیری وضعیت</button>
+    <button class="admin-btn" onclick="showAdminLogin()"><i class="fas fa-user-cog"></i> ادمین</button>
+  </div>
+</header>
+<div class="container">
+  <!-- Bot Selection & Plan -->
+  <div class="options" id="options">
+    <div class="card">
+      <h2><i class="fas fa-robot"></i> انتخاب ربات</h2>
+      <button class="robika-btn" onclick="selectBot('robika')"><i class="fab fa-rocketchat"></i> ربات مدیریت گروه روبیکا</button>
+      <button class="telegram-btn" onclick="selectBot('telegram')"><i class="fab fa-telegram"></i> ربات مدیریت گروه تلگرام</button>
+      <button class="war-btn" onclick="selectBot('war')"><i class="fas fa-fighter-jet"></i> ربات جنگ جهانی</button>
+      <button class="ai-btn" onclick="selectBot('ai')"><i class="fas fa-brain"></i> ربات هوش مصنوعی</button>
+    </div>
+  </div>
+
+  <!-- Plan Selection -->
+  <div class="plans hidden" id="plans">
+    <div class="card">
+      <h2><i class="fas fa-tags"></i> انتخاب پلن</h2>
+      <div id="plan-options"></div>
+      <button class="back-btn" onclick="goBack('plans','options')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Payment Information -->
+  <div class="payment-info hidden" id="payment-info">
+    <div class="card">
+      <h2><i class="fas fa-money-bill-wave"></i> پرداخت</h2>
+      <div class="bank-card">
+        <h3>شماره کارت برای پرداخت</h3>
+        <p id="bank-card-number">5022-2915-8551-0686</p>
+        <p id="bank-name">به نام محمد طاها موسایی</p>
+        <p>مبلغ قابل پرداخت: <span id="payment-amount"></span> تومان</p>
+      </div>
+      <button class="robika-btn" onclick="showPaymentForm()"><i class="fas fa-check"></i> پرداخت کردم</button>
+      <button class="back-btn" onclick="goBack('payment-info','plans')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Payment Method -->
+  <div class="payment-method hidden" id="payment-method">
+    <div class="card">
+      <h2><i class="fas fa-receipt"></i> ارسال فیش پرداخت</h2>
+      <input type="text" id="phone" placeholder="شماره تلفن">
+      <input type="text" id="name" placeholder="نام کامل">
+      
+      <div class="upload-area" id="receipt-upload" onclick="document.getElementById('uploaded-file').click()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>برای آپلود فیش پرداخت کلیک کنید</p>
+        <p class="text-secondary">(فرمت‌های مجاز: JPG, PNG, PDF - حداکثر 5MB)</p>
+      </div>
+      <input type="file" id="uploaded-file" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload(this)">
+      <div id="file-preview-container"></div>
+      
+      <button class="robika-btn" onclick="submitPayment()"><i class="fas fa-paper-plane"></i> ارسال برای تایید</button>
+      <button class="back-btn" onclick="goBack('payment-method','payment-info')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Verification -->
+  <div class="verification hidden" id="verification">
+    <div class="card">
+      <h2><i class="fas fa-check-circle"></i> پرداخت شما ثبت شد</h2>
+      <p>بعد از تایید ادمین، کد اشتراک برای شما نمایش داده می‌شود.</p>
+      <p>وضعیت: <span class="status-badge status-waiting">در انتظار تایید</span></p>
+      
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+
+  <!-- Status Check -->
+  <div class="status-check hidden" id="status-check">
+    <div class="card">
+      <h2><i class="fas fa-search"></i> پیگیری وضعیت پرداخت</h2>
+      <input type="text" id="status-phone" placeholder="شماره تلفن خود را وارد کنید">
+      <button class="status-btn" onclick="checkStatus()"><i class="fas fa-search"></i> بررسی وضعیت</button>
+      <div id="status-result"></div>
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="admin-login hidden" id="admin-login">
+    <div class="card">
+      <h2><i class="fas fa-user-cog"></i> ورود ادمین</h2>
+      <input type="text" id="admin-phone" placeholder="شماره ادمین">
+      <input type="password" id="admin-password" placeholder="رمز عبور">
+      <button class="admin-btn" onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> ورود</button>
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel hidden" id="admin-panel">
+    <div class="card">
+      <h2><i class="fas fa-cogs"></i> پنل مدیریت</h2>
+      <div id="pending-payments"></div>
+      <button class="back-btn" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>
+  </div>
+
+  <!-- Bot Activation Section -->
+  <div class="bot-activation hidden" id="bot-activation">
+    <div class="card">
+      <h2><i class="fas fa-key"></i> فعال‌سازی ربات</h2>
+      <select id="activation-bot-select">
+        <option value="">انتخاب ربات</option>
+        <option value="robika">ربات مدیریت گروه روبیکا</option>
+        <option value="telegram">ربات مدیریت گروه تلگرام</option>
+        <option value="war">ربات جنگ جهانی</option>
+        <option value="ai">ربات هوش مصنوعی</option>
+      </select>
+      
+      <div class="license-input">
+        <input type="text" id="license-key" placeholder="کد لایسنس خود را وارد کنید">
+        <button class="robika-btn" onclick="validateLicense()"><i class="fas fa-check"></i> تایید کد</button>
+      </div>
+      
+      <div id="activation-code-box" class="card-info hidden"></div>
+      
+      <div id="support-message" class="support-section">
+        <h3><i class="fas fa-headset"></i> پشتیبانی</h3>
+        <p>برای دریافت ربات و راهنمایی بیشتر به پشتیبانی مراجعه کنید:</p>
+        <div class="support-contact">
+          <i class="fab fa-telegram"></i>
+          <span>@GodtahaA</span>
+        </div>
+        <div class="rubika-label">روبیکا</div>
+      </div>
+      
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for receipt preview -->
+<div id="receipt-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h3>فیش پرداخت</h3>
+    <div id="modal-receipt-content"></div>
+  </div>
+</div>
+
+<div id="notification" class="notification"></div>
+
+<script>
+let payments = JSON.parse(localStorage.getItem('payments')) || [];
+let receiptFiles = JSON.parse(localStorage.getItem('receiptFiles')) || {};
+let adminPhones = ["09134145617", "09910762150"];
+let adminPassword = "darkbot2023";
+let selectedBot = "";
+let selectedPlan = "";
+let selectedPrice = 0;
+let userPhone = "";
+let userName = "";
+let uploadedFile = null;
+
+function hideAllSections(){
+  ['options','plans','payment-info','payment-method','verification','admin-login','admin-panel','status-check','bot-activation'].forEach(id=>{
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+function goToMain(){
+  hideAllSections();
+  document.getElementById('options').classList.remove('hidden');
+  // Reset form fields
+  document.getElementById('phone').value = '';
+  document.getElementById('name').value = '';
+  document.getElementById('status-phone').value = '';
+  document.getElementById('admin-phone').value = '';
+  document.getElementById('admin-password').value = '';
+  document.getElementById('file-preview-container').innerHTML = '';
+  document.getElementById('license-key').value = '';
+  document.getElementById('support-message').style.display = 'none';
+  uploadedFile = null;
+}
+
+function showNotification(message, type) {
+  const notification = document.getElementById('notification');
+  notification.textContent = message;
+  notification.className = `notification ${type}`;
+  notification.style.display = 'block';
+  
+  setTimeout(() => {
+    notification.style.display = 'none';
+  }, 3000);
+}
+
+function selectBot(bot){
+  selectedBot = bot;
+  hideAllSections();
+  document.getElementById('plans').classList.remove('hidden');
+  const planOptions = document.getElementById('plan-options'); 
+  planOptions.innerHTML='';
+  
+  if(bot==='robika'||bot==='telegram'){
+    planOptions.innerHTML=`
+      <button class="plan-btn" onclick="selectPlan('یک ماهه',30000)"><i class="fas fa-calendar-alt"></i> یک ماهه - 30,000 تومان</button>
+      <button class="plan-btn" onclick="selectPlan('سه ماهه',60000)"><i class="fas fa-calendar-day"></i> سه ماهه - 60,000 تومان</button>
+      <button class="plan-btn" onclick="selectPlan('نامحدود',120000)"><i class="fas fa-infinity"></i> نامحدود - 120,000 تومان</button>
+    `;
+  } else if(bot==='war'){
+    planOptions.innerHTML=`<button class="plan-btn" onclick="selectPlan('یکبار خرید',50000)"><i class="fas fa-shopping-cart"></i> ربات جنگ جهانی - 50,000 تومان</button>`;
+  } else if(bot==='ai'){
+    planOptions.innerHTML=`<button class="plan-btn" onclick="selectPlan('یکبار خرید',100000)"><i class="fas fa-shopping-cart"></i> ربات هوش مصنوعی - 100,000 تومان</button>`;
+  }
+}
+
+function selectPlan(plan, price){
+  selectedPlan = plan; 
+  selectedPrice = price;
+  hideAllSections(); 
+  document.getElementById('payment-info').classList.remove('hidden');
+  document.getElementById('payment-amount').textContent = price.toLocaleString();
+}
+
+function showPaymentForm() {
+  hideAllSections();
+  document.getElementById('payment-method').classList.remove('hidden');
+}
+
+function handleFileUpload(input) {
+  const file = input.files[0];
+  if (file) {
+    const previewContainer = document.getElementById('file-preview-container');
+    previewContainer.innerHTML = '';
+    
+    if (file.type.includes('image')) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.className = 'file-preview';
+        previewContainer.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      previewContainer.innerHTML = `<p><i class="fas fa-file-pdf"></i> ${file.name}</p>`;
+    }
+    
+    uploadedFile = file;
+    showNotification('فایل با موفقیت آپلود شد', 'success');
+  }
+}
+
+function submitPayment(){
+  const phone = document.getElementById('phone').value;
+  const name = document.getElementById('name').value;
+  
+  if(!phone || !name){
+    showNotification("لطفا اطلاعات کامل را وارد کنید", "error");
+    return;
+  }
+  
+  if(!uploadedFile){
+    showNotification("لطفا فیش پرداخت را آپلود کنید", "error");
+    return;
+  }
+  
+  userPhone = phone; 
+  userName = name;
+  
+  // خواندن فایل به صورت base64 برای ذخیره‌سازی
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const fileData = e.target.result;
+    const fileId = Date.now().toString();
+    
+    // ذخیره فایل در localStorage
+    receiptFiles[fileId] = fileData;
+    localStorage.setItem('receiptFiles', JSON.stringify(receiptFiles));
+    
+    const paymentData = {
+      name, 
+      phone, 
+      bot: selectedBot, 
+      plan: selectedPlan, 
+      amount: selectedPrice, 
+      method: 'کارت به کارت', 
+      timestamp: new Date().toISOString(), 
+      status: 'pending',
+      file: uploadedFile.name,
+      fileId: fileId
+    };
+    
+    payments.push(paymentData);
+    localStorage.setItem('payments', JSON.stringify(payments));
+    
+    hideAllSections(); 
+    document.getElementById('verification').classList.remove('hidden');
+    
+    showNotification('پرداخت با موفقیت ثبت شد', 'success');
+  };
+  reader.readAsDataURL(uploadedFile);
+}
+
+function showStatusCheck(){
+  hideAllSections();
+  document.getElementById('status-check').classList.remove('hidden');
+}
+
+function checkStatus(){
+  const phone = document.getElementById('status-phone').value;
+  const resDiv = document.getElementById('status-result');
+  
+  if(!phone){
+    resDiv.innerHTML = '<p class="error">لطفا شماره خود را وارد کنید</p>';
+    return;
+  }
+  
+  const userPayments = payments.filter(p => p.phone === phone && p.status !== 'rejected');
+  
+  if(userPayments.length === 0){
+    resDiv.innerHTML = '<p>هیچ پرداختی با این شماره یافت نشد</p>';
+    return;
+  }
+  
+  const lastPayment = userPayments[userPayments.length-1];
+  let statusClass = 'status-pending';
+  let statusText = 'در انتظار تایید';
+  
+  if(lastPayment.status === 'approved'){
+    statusClass = 'status-approved';
+    statusText = 'تایید شد';
+  } else if(lastPayment.status === 'rejected'){
+    statusClass = 'status-rejected';
+    statusText = 'رد شد';
+  }
+  
+  resDiv.innerHTML = `
+    <div class="card">
+      <p><strong>نام:</strong> ${lastPayment.name}</p>
+      <p><strong>ربات:</strong> ${lastPayment.bot}</p>
+      <p><strong>پلن:</strong> ${lastPayment.plan}</p>
+      <p><strong>مبلغ:</strong> ${lastPayment.amount.toLocaleString()} تومان</p>
+      <p><strong>وضعیت:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+      ${lastPayment.licenseKey ? `
+        <p><strong>کد اشتراک:</strong> ${lastPayment.licenseKey}</p>
+        ${lastPayment.expiry ? `<p><strong>انقضا:</strong> ${new Date(lastPayment.expiry).toLocaleDateString('fa-IR')}</p>` : '<p><strong>انقضا:</strong> نامحدود</p>'}
+      ` : ''}
+    </div>
+  `;
+}
+
+function showAdminLogin(){
+  hideAllSections();
+  document.getElementById('admin-login').classList.remove('hidden');
+}
+
+function adminLogin(){
+  const phone = document.getElementById('admin-phone').value;
+  const password = document.getElementById('admin-password').value;
+  
+  if(adminPhones.includes(phone) && password === adminPassword){
+    hideAllSections();
+    document.getElementById('admin-panel').classList.remove('hidden');
+    loadPendingPayments();
+  } else {
+    showNotification("شماره ادمین یا رمز عبور معتبر نیست", "error");
+  }
+}
+
+function adminLogout(){
+  goToMain();
+}
+
+function loadPendingPayments(){
+  const container = document.getElementById('pending-payments'); 
+  container.innerHTML = '';
+  
+  const pending = payments.filter(p => p.status === 'pending');
+  
+  if(pending.length === 0){
+    container.innerHTML = '<p>هیچ پرداختی در انتظار تایید نیست</p>';
+    return;
+  }
+  
+  pending.forEach((p, i) => {
+    const div = document.createElement('div'); 
+    div.className = 'card'; 
+    div.style.margin = '10px 0';
+    
+    div.innerHTML = `
+      <p><strong>نام:</strong> ${p.name}</p>
+      <p><strong>تلفن:</strong> ${p.phone}</p>
+      <p><strong>ربات:</strong> ${p.bot}</p>
+      <p><strong>پلن:</strong> ${p.plan}</p>
+      <p><strong>مبلغ:</strong> ${p.amount.toLocaleString()} تومان</p>
+      <p><strong>فایل:</strong> ${p.file}</p>
+      <button class="admin-btn" onclick="viewReceipt('${p.fileId}')">مشاهده فیش</button>
+      <button class="admin-btn" onclick="approvePayment(${i})">تایید</button>
+      <button class="back-btn" onclick="rejectPayment(${i})">رد</button>
+    `;
+    
+    container.appendChild(div);
+  });
+}
+
+function viewReceipt(fileId) {
+  const fileData = receiptFiles[fileId];
+  if (fileData) {
+    const modal = document.getElementById('receipt-modal');
+    const modalContent = document.getElementById('modal-receipt-content');
+    
+    if (fileData.startsWith('data:image')) {
+      modalContent.innerHTML = `<img src="${fileData}" class="receipt-preview" alt="فیش پرداخت">`;
+    } else if (fileData.startsWith('data:application/pdf')) {
+      modalContent.innerHTML = `<iframe src="${fileData}" width="100%" height="500px" frameborder="0"></iframe>`;
+    } else {
+      modalContent.innerHTML = `<p>پیش‌نمایش برای این نوع فایل پشتیبانی نمی‌شود.</p><a href="${fileData}" download="receipt">دانلود فایل</a>`;
+    }
+    
+    modal.style.display = 'block';
+  } else {
+    showNotification('فایل فیش پرداخت یافت نشد', 'error');
+  }
+}
+
+function closeModal() {
+  document.getElementById('receipt-modal').style.display = 'none';
+}
+
+function approvePayment(index) {
+  const payment = payments[index];
+  
+  // ایجاد کلید لایسنس
+  const licenseKey = generateLicenseKey(payment.bot, payment.plan);
+  
+  // محاسبه تاریخ انقضا
+  let expiryDate = null;
+  if (payment.plan === 'یک ماهه') {
+    expiryDate = new Date();
+    expiryDate.setMonth(expiryDate.getMonth() + 1);
+  } else if (payment.plan === 'سه ماهه') {
+    expiryDate = new Date();
+    expiryDate.setMonth(expiryDate.getMonth() + 3);
+  }
+  // برای نامحدود، expiryDate null می‌ماند
+  
+  // به‌روزرسانی پرداخت
+  payments[index] = {
+    ...payment,
+    status: 'approved',
+    licenseKey: licenseKey,
+    expiry: expiryDate ? expiryDate.toISOString() : null
+  };
+  
+  localStorage.setItem('payments', JSON.stringify(payments));
+  showNotification('پرداخت تایید شد و کد لایسنس ایجاد گردید!', 'success');
+  loadPendingPayments();
+}
+
+function rejectPayment(index) {
+  // حذف درخواست رد شده از سیستم
+  const fileId = payments[index].fileId;
+  delete receiptFiles[fileId];
+  localStorage.setItem('receiptFiles', JSON.stringify(receiptFiles));
+  
+  payments.splice(index, 1);
+  localStorage.setItem('payments', JSON.stringify(payments));
+  showNotification('پرداخت رد و حذف شد!', 'error');
+  loadPendingPayments();
+}
+
+function generateLicenseKey(botType, plan) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let key = '';
+  
+  // ایجاد یک کلید تصادفی
+  for (let i = 0; i < 16; i++) {
+    key += chars.charAt(Math.floor(Math.random() * chars.length));
+    if ((i + 1) % 4 === 0 && i !== 15) {
+      key += '-';
+    }
+  }
+  
+  // افزودن پیشوند بر اساس نوع ربات
+  const prefix = botType === 'robika' ? 'RKB' : 
+                 botType === 'telegram' ? 'TGM' : 
+                 botType === 'war' ? 'WAR' : 'AIB';
+  
+  return `${prefix}-${key}`;
+}
+
+function showBotActivationSection() {
+  hideAllSections();
+  document.getElementById('bot-activation').classList.remove('hidden');
+  document.getElementById('support-message').style.display = 'none';
+}
+
+function validateLicense() {
+  const licenseKey = document.getElementById('license-key').value;
+  const botType = document.getElementById('activation-bot-select').value;
+  
+  if (!botType) {
+    showNotification('لطفا نوع ربات را انتخاب کنید', 'error');
+    return;
+  }
+  
+  if (!licenseKey) {
+    showNotification('لطفا کد لایسنس را وارد کنید', 'error');
+    return;
+  }
+  
+  // بررسی وجود کد لایسنس در سیستم
+  const validLicense = payments.some(p => 
+    p.licenseKey === licenseKey && 
+    p.status === 'approved' &&
+    p.bot === botType
+  );
+  
+  if (validLicense) {
+    document.getElementById('support-message').style.display = 'block';
+    showNotification('کد لایسنس معتبر است', 'success');
+  } else {
+    showNotification('کد لایسنس نامعتبر است', 'error');
+  }
+}
+
+function goBack(current,prev){
+  document.getElementById(current).classList.add('hidden');
+  document.getElementById(prev).classList.remove('hidden');
+}
+
+// بستن مودال با کلیک خارج از آن
+window.onclick = function(event) {
+  const modal = document.getElementById('receipt-modal');
+  if (event.target === modal) {
+    closeModal();
+  }
+};
+
+// مقداردهی اولیه
+document.addEventListener('DOMContentLoaded', function() {
+  // حذف تمامی پرداخت‌های نمونه
+  payments = payments.filter(p => 
+    p.phone !== "09123456789" && 
+    p.phone !== "09129876543" &&
+    p.status !== 'rejected'
+  );
+  localStorage.setItem('payments', JSON.stringify(payments));
+});
+</script>
+</body>
+</html>
